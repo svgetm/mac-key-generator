@@ -1,5 +1,7 @@
 package dev.getlab.mackeygenerator.service;
 
+import dev.getlab.mackeygenerator.dto.MacKeyResponse;
+import dev.getlab.mackeygenerator.mapper.MacKeyMapper;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -12,7 +14,9 @@ import java.util.HexFormat;
 @RequiredArgsConstructor
 public class MacKeyGenerator {
 
-    public String generateMacKey(String mac) {
+    private final MacKeyMapper macKeyMapper;
+
+    public MacKeyResponse generateMacKey(String mac) {
         try {
             String normalizedMac = mac
                     .trim()
@@ -29,7 +33,9 @@ public class MacKeyGenerator {
                     .getInstance("MD5")
                     .digest(value.getBytes(StandardCharsets.US_ASCII));
 
-            return HexFormat.of().formatHex(hash);
+            var response = HexFormat.of().formatHex(hash);
+
+            return macKeyMapper.toResponse(response);
         } catch (NoSuchAlgorithmException e) {
             throw new IllegalStateException("MD5 is not available", e);
         }
