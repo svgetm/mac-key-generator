@@ -1,0 +1,45 @@
+name: Local Docker Build
+
+on:
+  push:
+    branches:
+      - master
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Make wrapper executable
+        run: chmod +x mvnw
+
+      # Получаем версию из pom.xml
+      - name: Extract project version
+        run: |
+          VERSION=$(./mvnw help:evaluate -Dexpression=project.version -q -DforceStdout)
+
+          if [[ "$VERSION" == *SNAPSHOT* ]]; then
+            echo "❌ SNAPSHOT version not allowed for build"
+            exit 1
+          fi
+
+          echo "VERSION=$VERSION" >> $GITHUB_ENV
+
+      # Build Java project
+      - name: Build project
+        run: ./mvnw clean package -DskipTests
+
+      # Docker build
+      - name: Docker build
+        run: |
+          docker build -t mackeygen:${VERSION} .
+          docker tag mackeygen:${VERSION} mackeygen:latest
