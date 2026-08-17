@@ -42,6 +42,16 @@ src/main/java/dev/getlab/mackeygenerator/service/MacKeyGenerator.java
 
 Страница адаптирована для компьютеров и мобильных устройств.
 
+### Скриншоты
+
+Основная форма генератора и выбор профиля устройства:
+
+![Генератор MAC_KEY и выбор профиля](docs/mac-key-generator.jpg)
+
+Инструкция по использованию и ответы на частые вопросы:
+
+![Инструкция и частые вопросы](docs/usage-and-faq.jpg)
+
 ## REST API для интеграции
 
 Если `MAC_KEY` требуется получать из другого приложения, скрипта или системы автоматизации, используйте REST API.
@@ -51,6 +61,12 @@ src/main/java/dev/getlab/mackeygenerator/service/MacKeyGenerator.java
 ```http
 GET /api/mac-key?mac=AA:BB:CC:DD:EE:FF
 Accept: application/json
+```
+
+По умолчанию используется подтверждённый для ODI/HSGQ префикс `hsgq1.9a`. Для совместимого оборудования можно передать собственный префикс:
+
+```http
+GET /api/mac-key?mac=AA:BB:CC:DD:EE:FF&prefix=custom-prefix
 ```
 
 Пример с `curl`:

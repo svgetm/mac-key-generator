@@ -24,7 +24,7 @@ class MacKeyControllerTests {
 
     @Test
     void returnsGeneratedMacKey() throws Exception {
-        when(macKeyGenerator.generateMacKey("AA:BB:CC:DD:EE:FF"))
+        when(macKeyGenerator.generateMacKey("AA:BB:CC:DD:EE:FF", null))
                 .thenReturn(new MacKeyResponse("generated-key"));
 
         mockMvc.perform(get("/api/mac-key")
@@ -35,7 +35,7 @@ class MacKeyControllerTests {
 
     @Test
     void returnsBadRequestForInvalidMac() throws Exception {
-        when(macKeyGenerator.generateMacKey("invalid"))
+        when(macKeyGenerator.generateMacKey("invalid", null))
                 .thenThrow(new IllegalArgumentException("Invalid MAC address: invalid"));
 
         mockMvc.perform(get("/api/mac-key")
@@ -45,5 +45,17 @@ class MacKeyControllerTests {
                 .andExpect(jsonPath("$.error").value("Bad Request"))
                 .andExpect(jsonPath("$.message").value("Invalid MAC address: invalid"))
                 .andExpect(jsonPath("$.path").value("/api/mac-key"));
+    }
+
+    @Test
+    void passesCustomPrefixToGenerator() throws Exception {
+        when(macKeyGenerator.generateMacKey("AA:BB:CC:DD:EE:FF", "custom-prefix"))
+                .thenReturn(new MacKeyResponse("custom-key"));
+
+        mockMvc.perform(get("/api/mac-key")
+                        .param("mac", "AA:BB:CC:DD:EE:FF")
+                        .param("prefix", "custom-prefix"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.macKey").value("custom-key"));
     }
 }
