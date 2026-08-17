@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Генератор MAC_KEY по MAC-адресу для ODI и HSGQ SFP XPON Stick">
+    <title>MAC → MAC_KEY | XPON Generator</title>
+    <link rel="stylesheet" href="/css/app.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"></div>
+
+<main class="page-shell">
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-mark" aria-hidden="true">
+                <svg viewBox="0 0 24 24" role="img">
+                    <path d="M8.5 14.5 5 18v2h2v-1.5h1.5V17H10l1.4-1.4a6.5 6.5 0 1 0-2.9-1.1ZM15 6a3 3 0 1 1 0 6 3 3 0 0 1 0-6Z"/>
+                </svg>
+            </div>
+            <div>
+                <span class="brand-name">MAC KEY</span>
+                <span class="brand-subtitle">XPON UTILITY</span>
+            </div>
+        </div>
+        <div class="service-status">
+            <span class="status-dot"></span>
+            Сервис доступен
+        </div>
+    </header>
+
+    <section class="hero" aria-labelledby="page-title">
+        <div class="eyebrow"><span class="eyebrow-dot"></span> ODI & HSGQ · SFP XPON STICK</div>
+        <h1 id="page-title">MAC-адрес <span>в MAC_KEY</span></h1>
+        <p class="lead">Генератор рассчитывает <strong>MAC_KEY</strong> для ODI и HSGQ XPON Stick по MAC-адресу устройства.</p>
+        <div class="conversion" aria-label="Преобразование MAC-адреса в MAC Key">
+            <span>MAC</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
+            <span>MAC_KEY</span>
+        </div>
+    </section>
+
+    <section class="generator-card" aria-label="Генератор MAC Key">
+        <div class="card-head">
+            <div class="step-number">01</div>
+            <div>
+                <h2>Сгенерировать MAC_KEY</h2>
+                <p>Укажите MAC-адрес вашего XPON Stick</p>
+            </div>
+        </div>
+        <form id="generator-form" novalidate>
+            <label for="mac-input">MAC-адрес устройства</label>
+            <div class="input-wrap">
+                <span class="input-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M7 9h2m2 0h2m2 0h2M7 13h2m2 0h2m2 0h2"/></svg>
+                </span>
+                <input id="mac-input" name="mac" type="text" inputmode="text"
+                       autocomplete="off" autocapitalize="characters" spellcheck="false"
+                       maxlength="17" placeholder="AA:BB:CC:DD:EE:FF"
+                       aria-describedby="input-hint form-message">
+                <span id="valid-indicator" class="valid-indicator" aria-hidden="true">✓</span>
+            </div>
+            <div class="field-meta">
+                <span id="input-hint">12 шестнадцатеричных символов</span>
+                <span id="char-count">0 / 12</span>
+            </div>
+
+            <button id="submit-button" type="submit">
+                <span class="button-label">Получить MAC_KEY</span>
+                <span class="spinner" aria-hidden="true"></span>
+                <span class="button-arrow"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></span>
+            </button>
+            <p id="form-message" class="form-message" role="alert" aria-live="polite"></p>
+        </form>
+
+        <div id="result" class="result" aria-live="polite" hidden>
+            <div class="result-heading">
+                <div>
+                    <span class="result-kicker"><span></span> ГОТОВО</span>
+                    <h2>MAC_KEY для этого устройства</h2>
+                </div>
+                <span class="success-badge"><span>✓</span> Сгенерирован</span>
+            </div>
+            <div class="key-box">
+                <code id="key-value"></code>
+                <button id="copy-button" class="copy-button" type="button" aria-label="Скопировать ключ">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="11" height="11" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg>
+                    <span>Копировать</span>
+                </button>
+            </div>
+            <p class="result-note">Сохраните ключ в надёжном месте и используйте только для своего оборудования.</p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="privacy-note">
+            <span class="shield" aria-hidden="true">◇</span>
+            <span>Расчёт выполняется локально и не сохраняет MAC-адрес</span>
+        </div>
+        <div class="footer-line"></div>
+        <div class="copyright">
+            <span>© <span id="current-year"></span> <a href="https://getlab.dev" target="_blank" rel="noopener noreferrer">GetLab.dev</a></span>
+            <span class="copyright-dot"></span>
+            <span>Все права защищены</span>
+        </div>
+    </footer>
+</main>
+
+<script src="/js/app.js" defer></script>
+</body>
+</html>
