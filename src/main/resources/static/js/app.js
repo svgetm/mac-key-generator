@@ -7,6 +7,9 @@ const keyValue = document.querySelector('#key-value');
 const copyButton = document.querySelector('#copy-button');
 const count = document.querySelector('#char-count');
 const validIndicator = document.querySelector('#valid-indicator');
+const prefixInput = document.querySelector('#prefix-input');
+const customPrefix = document.querySelector('#custom-prefix');
+const profileInputs = document.querySelectorAll('input[name="profile"]');
 const currentYear = document.querySelector('#current-year');
 
 currentYear.textContent = new Date().getFullYear();
@@ -31,6 +34,19 @@ input.addEventListener('input', () => {
     updateInputState();
 });
 
+profileInputs.forEach(profile => profile.addEventListener('change', () => {
+    const customSelected = profile.value === 'custom' && profile.checked;
+    if (customSelected) {
+        customPrefix.hidden = false;
+        prefixInput.focus();
+    } else if (profile.checked) {
+        customPrefix.hidden = true;
+        prefixInput.value = '';
+    }
+    result.hidden = true;
+    message.textContent = '';
+}));
+
 form.addEventListener('submit', async event => {
     event.preventDefault();
     result.hidden = true;
@@ -43,12 +59,24 @@ form.addEventListener('submit', async event => {
         return;
     }
 
+    const customProfileSelected = document.querySelector('input[name="profile"]:checked').value === 'custom';
+    if (customProfileSelected && !prefixInput.value.trim()) {
+        message.textContent = 'Укажите префикс для выбранного производителя.';
+        prefixInput.focus();
+        return;
+    }
+
     submitButton.disabled = true;
     submitButton.classList.add('loading');
     submitButton.querySelector('.button-label').textContent = 'Рассчитываем MAC_KEY...';
 
     try {
-        const response = await fetch(`/api/mac-key?mac=${encodeURIComponent(input.value)}`, {
+        const params = new URLSearchParams({ mac: input.value });
+        if (customProfileSelected) {
+            params.set('prefix', prefixInput.value.trim());
+        }
+
+        const response = await fetch(`/api/mac-key?${params}`, {
             headers: { Accept: 'application/json' }
         });
         const body = await response.json();

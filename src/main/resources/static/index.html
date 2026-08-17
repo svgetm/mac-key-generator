@@ -32,7 +32,7 @@
     <section class="hero" aria-labelledby="page-title">
         <div class="eyebrow"><span class="eyebrow-dot"></span> ODI & HSGQ · SFP XPON STICK</div>
         <h1 id="page-title">MAC-адрес <span>в MAC_KEY</span></h1>
-        <p class="lead">Генератор рассчитывает <strong>MAC_KEY</strong> для ODI и HSGQ XPON Stick по MAC-адресу устройства.</p>
+        <p class="lead">Генератор рассчитывает <strong>MAC_KEY</strong> для ODI/HSGQ по MAC-адресу устройства и поддерживает пользовательский префикс для других совместимых XPON Stick.</p>
         <div class="conversion" aria-label="Преобразование MAC-адреса в MAC Key">
             <span>MAC</span>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg>
@@ -65,6 +65,38 @@
                 <span id="char-count">0 / 12</span>
             </div>
 
+            <fieldset class="profile-selector">
+                <legend>Профиль устройства</legend>
+                <div class="profile-options">
+                    <label class="profile-option">
+                        <input type="radio" name="profile" value="odi-hsgq" checked>
+                        <span class="profile-control">
+                            <span class="profile-main">
+                                <strong>ODI / HSGQ</strong>
+                                <span class="verified-badge">Проверено</span>
+                            </span>
+                            <small>Префикс hsgq1.9a</small>
+                        </span>
+                    </label>
+                    <label class="profile-option">
+                        <input type="radio" name="profile" value="custom">
+                        <span class="profile-control">
+                            <span class="profile-main"><strong>Другой производитель</strong></span>
+                            <small>Указать свой префикс</small>
+                        </span>
+                    </label>
+                </div>
+                <p class="profile-note">Подтверждённая совместимость есть только для ODI/HSGQ. Для других устройств уточните префикс у производителя или в документации.</p>
+            </fieldset>
+
+            <div id="custom-prefix" class="custom-prefix" hidden>
+                <label for="prefix-input">Пользовательский префикс</label>
+                <input id="prefix-input" name="prefix" type="text" maxlength="64"
+                       autocomplete="off" spellcheck="false" placeholder="Введите префикс"
+                       aria-describedby="prefix-hint">
+                <p id="prefix-hint">Результат будет рассчитан по формуле MD5(префикс + MAC). Совместимость не гарантируется.</p>
+            </div>
+
             <button id="submit-button" type="submit">
                 <span class="button-label">Получить MAC_KEY</span>
                 <span class="spinner" aria-hidden="true"></span>
@@ -92,10 +124,62 @@
         </div>
     </section>
 
+    <section class="guide-section" aria-labelledby="guide-title">
+        <div class="section-heading">
+            <span class="section-icon" aria-hidden="true">i</span>
+            <div>
+                <span class="section-kicker">БЫСТРЫЙ СТАРТ</span>
+                <h2 id="guide-title">Как получить MAC_KEY</h2>
+            </div>
+        </div>
+        <div class="guide-steps">
+            <div class="guide-step">
+                <span class="guide-number">1</span>
+                <div><strong>Выберите профиль</strong><p>ODI/HSGQ или свой префикс для другого совместимого устройства.</p></div>
+            </div>
+            <div class="guide-step">
+                <span class="guide-number">2</span>
+                <div><strong>Введите MAC</strong><p>Подойдут адреса с двоеточиями, дефисами или без разделителей.</p></div>
+            </div>
+            <div class="guide-step">
+                <span class="guide-number">3</span>
+                <div><strong>Скопируйте MAC_KEY</strong><p>Используйте полученное значение при настройке своего XPON Stick.</p></div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq-section" aria-labelledby="faq-title">
+        <div class="section-heading">
+            <span class="section-icon question-icon" aria-hidden="true">?</span>
+            <div>
+                <span class="section-kicker">СПРАВКА</span>
+                <h2 id="faq-title">Частые вопросы</h2>
+            </div>
+        </div>
+        <div class="faq-list">
+            <details>
+                <summary>Для каких устройств подходит генератор?</summary>
+                <p>Проверенный профиль предназначен для ODI и HSGQ SFP XPON Stick с алгоритмом на основе префикса <code>hsgq1.9a</code>. Для других совместимых устройств можно указать свой префикс, но результат необходимо сверять с документацией производителя.</p>
+            </details>
+            <details>
+                <summary>Что происходит с моим MAC-адресом?</summary>
+                <p>Браузер отправляет MAC-адрес этому серверу для расчёта. Приложение обрабатывает запрос в памяти и не сохраняет введённый адрес в базе данных.</p>
+            </details>
+            <details>
+                <summary>Почему ключ с собственным префиксом может не подойти?</summary>
+                <p>У разных устройств может отличаться не только префикс, но и весь алгоритм. Пользовательский режим применяет формулу <code>MD5(префикс + MAC)</code> и не гарантирует совместимость с конкретной прошивкой.</p>
+            </details>
+            <details>
+                <summary>Какие форматы MAC поддерживаются?</summary>
+                <p><code>AA:BB:CC:DD:EE:FF</code>, <code>AA-BB-CC-DD-EE-FF</code> и <code>AABBCCDDEEFF</code>. Регистр символов значения не имеет.</p>
+            </details>
+        </div>
+    </section>
+
     <footer>
         <div class="privacy-note">
             <span class="shield" aria-hidden="true">◇</span>
-            <span>Расчёт выполняется локально и не сохраняет MAC-адрес</span>
+            <span>Сервис рассчитывает ключ без сохранения MAC-адреса</span>
         </div>
         <div class="footer-line"></div>
         <div class="copyright">

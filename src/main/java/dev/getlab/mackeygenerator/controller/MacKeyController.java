@@ -21,7 +21,10 @@ public class MacKeyController {
     private final MacKeyGenerator macKeyGenerator;
 
     @GetMapping(value = MAC_KEY)
-    public ResponseEntity<MacKeyResponse> generate(@RequestParam String mac) {
-        return ResponseEntity.ok(macKeyGenerator.generateMacKey(mac));
+    public ResponseEntity<MacKeyResponse> generate(
+            @RequestParam String mac,
+            @RequestParam(required = false) String prefix
+    ) {
+        return ResponseEntity.ok(macKeyGenerator.generateMacKey(mac, prefix));
     }
 }
